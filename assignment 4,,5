@@ -1,0 +1,525 @@
+using System;
+using System.Diagnostics;
+using System.Text;
+
+namespace RouteAssignments
+{
+    // =========================================================================
+    //                            ASSIGNMENT 05 C#
+    // =========================================================================
+    
+    // Enums for Assignment 05
+    public enum DayOfWeek
+    {
+        Saturday,
+        Sunday,
+        Monday,
+        Tuesday,
+        Wednesday,
+        Thursday,
+        Friday
+    }
+
+    public enum Grade
+    {
+        A, B, C, D, F
+    }
+
+    class Assignment05
+    {
+        public static void RunAll()
+        {
+            Console.WriteLine("==================================================");
+            Console.WriteLine("                ASSIGNMENT 05 C#                  ");
+            Console.WriteLine("==================================================");
+
+            Console.WriteLine("\n--- Part 1: Enums - Q1: Day of the Week ---");
+            DayOfWeekQ1();
+
+            Console.WriteLine("\n--- Part 2: Arrays - Q1: Array Statistics ---");
+            ArrayStatisticsQ1();
+
+            Console.WriteLine("\n--- Part 2: Arrays - Q2: Student Grades Matrix ---");
+            StudentGradesMatrixQ2();
+
+            Console.WriteLine("\n--- Part 3: Functions - Q1: Basic Calculator ---");
+            CalculatorQ1();
+
+            Console.WriteLine("\n--- Part 3: Functions - Q2: Circle Calculator ---");
+            CircleCalculatorQ2();
+
+            Console.WriteLine("\n--- Mini Project: Student Grade Manager ---");
+            StudentGradeManager();
+        }
+
+        // Part 1 - Q1[cite: 1]
+        static void DayOfWeekQ1()
+        {
+            Console.Write("Enter a day number (0-6): ");
+            if (int.TryParse(Console.ReadLine(), out int dayNum) && dayNum >= 0 && dayNum <= 6)
+            {
+                DayOfWeek day = (DayOfWeek)dayNum;
+                Console.WriteLine($"Day: {day}");
+
+                switch (day)
+                {
+                    case DayOfWeek.Friday:
+                    case DayOfWeek.Saturday:
+                        Console.WriteLine("Type: Weekend");
+                        break;
+                    default:
+                        Console.WriteLine("Type: Workday");
+                        break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Invalid input! Enter a number between 0 and 6.");
+            }
+        }
+
+        // Part 2 - Q1[cite: 1]
+        static void ArrayStatisticsQ1()
+        {
+            Console.Write("Enter array size: ");
+            int size = int.Parse(Console.ReadLine());
+            int[] numbers = new int[size];
+
+            for (int i = 0; i < size; i++)
+            {
+                Console.Write($"Enter element [{i}]: ");
+                numbers[i] = int.Parse(Console.ReadLine());
+            }
+
+            int sum = 0;
+            int max = numbers[0];
+            int min = numbers[0];
+
+            for (int i = 0; i < size; i++)
+            {
+                sum += numbers[i];
+                if (numbers[i] > max) max = numbers[i];
+                if (numbers[i] < min) min = numbers[i];
+            }
+
+            double average = (double)sum / size;
+
+            Console.WriteLine($"Sum: {sum}");
+            Console.WriteLine($"Average: {average}");
+            Console.WriteLine($"Max: {max}");
+            Console.WriteLine($"Min: {min}");
+            Console.Write("Reversed Array: ");
+            for (int i = size - 1; i >= 0; i--)
+            {
+                Console.Write(numbers[i] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        // Part 2 - Q2[cite: 1]
+        static void StudentGradesMatrixQ2()
+        {
+            double[,] grades = new double[3, 4];
+            double classTotal = 0;
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Enter 4 grades for Student {i + 1}:");
+                for (int j = 0; j < 4; j++)
+                {
+                    Console.Write($"Subject {j + 1}: ");
+                    grades[i, j] = double.Parse(Console.ReadLine());
+                }
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                double studentSum = 0;
+                for (int j = 0; j < 4; j++)
+                {
+                    studentSum += grades[i, j];
+                }
+                classTotal += studentSum;
+                Console.WriteLine($"Student {i + 1} Average: {studentSum / 4.0}");
+            }
+
+            Console.WriteLine($"Overall Class Average: {classTotal / 12.0}");
+        }
+
+        // Part 3 - Q1[cite: 1]
+        static double Add(double a, double b) => a + b;
+        static double Subtract(double a, double b) => a - b;
+        static double Multiply(double a, double b) => a * b;
+        static double Divide(double a, double b) => b != 0 ? a / b : double.NaN;
+
+        static void CalculatorQ1()
+        {
+            Console.Write("Enter Number 1: ");
+            double n1 = double.Parse(Console.ReadLine());
+            Console.Write("Enter Operation (+, -, *, /): ");
+            char op = Console.ReadLine()[0];
+            Console.Write("Enter Number 2: ");
+            double n2 = double.Parse(Console.ReadLine());
+
+            switch (op)
+            {
+                case '+': Console.WriteLine($"Result: {Add(n1, n2)}"); break;
+                case '-': Console.WriteLine($"Result: {Subtract(n1, n2)}"); break;
+                case '*': Console.WriteLine($"Result: {Multiply(n1, n2)}"); break;
+                case '/':
+                    if (n2 == 0) Console.WriteLine("Error: Cannot divide by zero!");
+                    else Console.WriteLine($"Result: {Divide(n1, n2)}");
+                    break;
+                default: Console.WriteLine("Invalid Operation"); break;
+            }
+        }
+
+        // Part 3 - Q2[cite: 1]
+        static void CalculateCircle(double radius, out double area, out double circumference)
+        {
+            area = Math.PI * radius * radius;
+            circumference = 2 * Math.PI * radius;
+        }
+
+        static void CircleCalculatorQ2()
+        {
+            Console.Write("Enter Radius: ");
+            double r = double.Parse(Console.ReadLine());
+            CalculateCircle(r, out double area, out double circ);
+            Console.WriteLine($"Area: {area:F2}, Circumference: {circ:F2}");
+        }
+
+        // Mini Project Methods[cite: 1]
+        static Grade GetGrade(int score) => score switch
+        {
+            >= 90 => Grade.A,
+            >= 80 => Grade.B,
+            >= 70 => Grade.C,
+            >= 60 => Grade.D,
+            _ => Grade.F
+        };
+
+        static double CalculateAverage(int[] scores)
+        {
+            int sum = 0;
+            foreach (var s in scores) sum += s;
+            return (double)sum / scores.Length;
+        }
+
+        static void GetMinMax(int[] scores, out int min, out int max)
+        {
+            min = scores[0];
+            max = scores[0];
+            foreach (var s in scores)
+            {
+                if (s < min) min = s;
+                if (s > max) max = s;
+            }
+        }
+
+        static void StudentGradeManager()
+        {
+            int[] scores = new int[5];
+            for (int i = 0; i < 5; i++)
+            {
+                Console.Write($"Enter score for Student {i + 1}: ");
+                scores[i] = int.Parse(Console.ReadLine());
+            }
+
+            Console.WriteLine("\n--- Student Results ---");
+            for (int i = 0; i < 5; i++)
+            {
+                Console.WriteLine($"Student {i + 1}: Score = {scores[i]}, Grade = {GetGrade(scores[i])}");
+            }
+
+            GetMinMax(scores, out int minScore, out int maxScore);
+            Console.WriteLine($"\nClass Average: {CalculateAverage(scores):F2}");
+            Console.WriteLine($"Minimum Score: {minScore}");
+            Console.WriteLine($"Maximum Score: {maxScore}");
+        }
+    }
+
+
+    // =========================================================================
+    //                            C# ASSIGNMENT (ADVANCED)
+    // =========================================================================
+
+    class AssignmentCSharp
+    {
+        public static void RunAll()
+        {
+            Console.WriteLine("\n==================================================");
+            Console.WriteLine("              C# ASSIGNMENT (ADVANCED)            ");
+            Console.WriteLine("==================================================");
+
+            Console.WriteLine("\n--- Question 01: String Concatenation vs StringBuilder ---");
+            Question01();
+
+            Console.WriteLine("\n--- Question 02: Ticket Pricing System ---");
+            Question02();
+
+            Console.WriteLine("\n--- Question 03: Switch Conversions ---");
+            Question03();
+
+            Console.WriteLine("\n--- Question 04: Ternary Operator ---");
+            Question04();
+
+            Console.WriteLine("\n--- Question 05: Input Validation with Loops ---");
+            Question05();
+
+            Console.WriteLine("\n--- Question 06: Array Processing ---");
+            Question06();
+        }
+
+        // Q1[cite: 2]
+        static void Question01()
+        {
+            /*
+             * (a) Explanation:
+             * Strings in C# are immutable. Every time '+' is used in a loop, a new string object is allocated
+             * on the heap and all characters are copied over. Performing this 5,000 times creates thousands of
+             * unnecessary temporary string objects, leading to severe memory allocation and Garbage Collection overhead.
+             */
+
+            int count = 5000;
+
+            // Concatenation Version
+            Stopwatch sw1 = Stopwatch.StartNew();
+            string productIdsStr = "";
+            for (int i = 1; i <= count; i++)
+            {
+                productIdsStr += "PROD-" + i + (i < count ? "," : "");
+            }
+            sw1.Stop();
+
+            // (b) StringBuilder Version
+            Stopwatch sw2 = Stopwatch.StartNew();
+            StringBuilder sb = new StringBuilder();
+            for (int i = 1; i <= count; i++)
+            {
+                sb.Append("PROD-").Append(i);
+                if (i < count) sb.Append(",");
+            }
+            string resultSb = sb.ToString();
+            sw2.Stop();
+
+            // (c) Timing Report
+            Console.WriteLine($"String '+' Elapsed Time: {sw1.ElapsedMilliseconds} ms");
+            Console.WriteLine($"StringBuilder Elapsed Time: {sw2.ElapsedTicks} ticks (~{sw2.Elapsed.TotalMilliseconds:F3} ms)");
+        }
+
+        // Q2[cite: 2]
+        static void Question02()
+        {
+            Console.Write("Enter Age: ");
+            int age = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter Day of Week (1-7, where 6=Fri, 7=Sat): ");
+            int day = int.Parse(Console.ReadLine());
+
+            Console.Write("Do you have a valid student ID? (yes/no): ");
+            bool isStudent = Console.ReadLine().Trim().ToLower() == "yes";
+
+            double price = 0;
+            string breakdown = "";
+
+            if (age < 5)
+            {
+                price = 0;
+                breakdown = "Free ticket for kids under 5.";
+            }
+            else
+            {
+                if (age <= 12) { price = 30; breakdown = "Base Price (Age 5-12): 30 LE"; }
+                else if (age <= 59) { price = 50; breakdown = "Base Price (Age 13-59): 50 LE"; }
+                else { price = 25; breakdown = "Base Price (Senior 60+): 25 LE"; }
+
+                if (day == 6 || day == 7)
+                {
+                    price += 10;
+                    breakdown += " + Weekend Surcharge: 10 LE";
+                }
+
+                if (isStudent)
+                {
+                    double discount = price * 0.20;
+                    price -= discount;
+                    breakdown += $" - Student Discount (20%): -{discount:F2} LE";
+                }
+            }
+
+            Console.WriteLine($"\nBreakdown: {breakdown}");
+            Console.WriteLine($"Final Ticket Price: {price} EGP");
+        }
+
+        // Q3[cite: 2]
+        static void Question03()
+        {
+            int code = 2; // Example value
+
+            Console.WriteLine("-- Traditional Switch --");
+            switch (code)
+            {
+                case 1:
+                    Console.WriteLine("Action 1");
+                    break;
+                case 2:
+                case 3:
+                    Console.WriteLine("Action 2 or 3");
+                    break;
+                default:
+                    Console.WriteLine("Default Action");
+                    break;
+            }
+
+            Console.WriteLine("-- Switch Expression --");
+            string actionStr = code switch
+            {
+                1 => "Action 1",
+                2 or 3 => "Action 2 or 3",
+                _ => "Default Action"
+            };
+            Console.WriteLine(actionStr);
+        }
+
+        // Q4[cite: 2]
+        static void Question04()
+        {
+            int x = 10;
+            
+            // Nested Ternary
+            string result = (x > 0) ? ((x > 100) ? "Large Positive" : "Positive") : ((x < 0) ? "Negative" : "Zero");
+
+            Console.WriteLine($"Result: {result}");
+
+            /*
+             * Is the ternary version more readable?
+             * NO, chaining or nesting ternary operators makes the code hard to read and debug.
+             * 
+             * When to choose one over the other?
+             * - Use Ternary for simple, single-condition assignments (e.g., int max = a > b ? a : b;).
+             * - Use standard if-else / switch for multiple conditions or complex logic.
+             */
+        }
+
+        // Q5[cite: 2]
+        static void Question05()
+        {
+            int attempts = 0;
+            bool isValid = false;
+
+            do
+            {
+                attempts++;
+                Console.Write($"\nEnter Password (Attempt {attempts}/5): ");
+                string pwd = Console.ReadLine() ?? "";
+
+                bool hasMinLen = pwd.Length >= 8;
+                bool hasUpper = false;
+                bool hasDigit = false;
+                bool hasSpace = false;
+
+                foreach (char c in pwd)
+                {
+                    if (char.IsUpper(c)) hasUpper = true;
+                    if (char.IsDigit(c)) hasDigit = true;
+                    if (char.IsWhiteSpace(c)) hasSpace = true;
+                }
+
+                isValid = hasMinLen && hasUpper && hasDigit && !hasSpace;
+
+                if (isValid)
+                {
+                    Console.WriteLine("Password accepted!");
+                    break;
+                }
+
+                Console.WriteLine("Invalid Password! Rule violations:");
+                if (!hasMinLen) Console.WriteLine("- Must be at least 8 characters long.");
+                if (!hasUpper) Console.WriteLine("- Must contain at least one uppercase letter.");
+                if (!hasDigit) Console.WriteLine("- Must contain at least one digit.");
+                if (hasSpace) Console.WriteLine("- Must NOT contain spaces.");
+
+                if (attempts == 5)
+                {
+                    Console.WriteLine("\nAccount locked! Exceeded 5 failed attempts.");
+                }
+
+            } while (attempts < 5 && !isValid);
+        }
+
+        // Q6[cite: 2]
+        static void Question06()
+        {
+            int[] scores = { 45, 92, 38, 77, 85, 59, 94, 62, 30, 88 };
+
+            // (a) Failing scores
+            Console.Write("(a) Failing Scores (<50): ");
+            foreach (int score in scores)
+            {
+                if (score < 50) Console.Write(score + " ");
+            }
+            Console.WriteLine();
+
+            // (b) First score above 90
+            Console.Write("(b) First score above 90: ");
+            foreach (int score in scores)
+            {
+                if (score > 90)
+                {
+                    Console.WriteLine(score);
+                    break;
+                }
+            }
+
+            // (c) Class average excluding < 40
+            int total = 0;
+            int validCount = 0;
+            foreach (int score in scores)
+            {
+                if (score >= 40)
+                {
+                    total += score;
+                    validCount++;
+                }
+            }
+            double validAvg = validCount > 0 ? (double)total / validCount : 0;
+            Console.WriteLine($"(c) Average (excluding <40): {validAvg:F2}");
+
+            // (d) Grade counts
+            int countA = 0, countB = 0, countC = 0, countD = 0, countF = 0;
+            foreach (int score in scores)
+            {
+                if (score >= 90) countA++;
+                else if (score >= 80) countB++;
+                else if (score >= 70) countC++;
+                else if (score >= 60) countD++;
+                else countF++;
+            }
+
+            Console.WriteLine("(d) Grade Distribution:");
+            Console.WriteLine($"A (90-100): {countA}");
+            Console.WriteLine($"B (80-89) : {countB}");
+            Console.WriteLine($"C (70-79) : {countC}");
+            Console.WriteLine($"D (60-69) : {countD}");
+            Console.WriteLine($"F (<60)   : {countF}");
+        }
+    }
+
+
+    // =========================================================================
+    //                            MAIN PROGRAM RUNNER
+    // =========================================================================
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Run Assignment 05
+            Assignment05.RunAll();
+
+            // Run Advanced C# Assignment
+            AssignmentCSharp.RunAll();
+        }
+    }
+}
